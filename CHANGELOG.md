@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.44.1] - 2026-12-19
+
+### Added
+
+### Changed
+
 - `rmcp` is 3.9 or later, up from 3.0.1.
 
 ### Deprecated
