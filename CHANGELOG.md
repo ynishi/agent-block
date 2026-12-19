@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The release workflow builds the Apple Silicon binary on `macos-15`. GitHub
+  retired `macos-14`, so 0.44.0 is on crates.io but has no GitHub Release.
+
 ### Security
 
 ## [0.44.0] - 2026-12-19
