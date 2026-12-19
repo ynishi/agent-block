@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [0.44.0] - 2026-12-19
+
+### Added
+
+### Changed
+
 - The SQLite stack moves together: `rusqlite` 0.43, `rusqlite-isle` 0.7,
   `mlua-batteries-sqlite` 0.9 and `eventsdb-core` / `eventsdb-sqlite` 0.7.
 - The MSRV is 1.89, up from 1.88. `rusqlite` 0.43 declares it.
