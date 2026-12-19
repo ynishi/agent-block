@@ -45,7 +45,7 @@ use rmcp::{
         LoggingMessageNotificationParam, PaginatedRequestParams, ProgressNotificationParam,
         ProgressToken, Prompt, PromptArgument, PromptMessage, ReadResourceRequestParams,
         ReadResourceResponse, ReadResourceResult, ResourceContents, Role, SamplingMessage,
-        ServerCapabilities, ServerInfo, SetLevelRequestParams, Tool,
+        ServerCapabilities, ServerConfig, SetLevelRequestParams, Tool,
     },
     service::{MaybeSendFuture, RequestContext},
     transport::streamable_http_server::{
@@ -109,8 +109,8 @@ impl EchoServer {
 }
 
 impl ServerHandler for EchoServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_tools()
                 .enable_resources()

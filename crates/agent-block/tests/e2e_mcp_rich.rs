@@ -22,7 +22,7 @@ use rmcp::{
     model::{
         CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, ListToolsResult,
         LoggingLevel, LoggingMessageNotificationParam, NumberOrString, PaginatedRequestParams,
-        ProgressNotificationParam, ProgressToken, ServerCapabilities, ServerInfo, Tool,
+        ProgressNotificationParam, ProgressToken, ServerCapabilities, ServerConfig, Tool,
     },
     service::{MaybeSendFuture, RequestContext},
     transport::streamable_http_server::{
@@ -43,8 +43,8 @@ use tokio_util::sync::CancellationToken;
 struct CounterServer;
 
 impl ServerHandler for CounterServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     fn list_tools(
@@ -192,8 +192,8 @@ async fn connect_http_then_list_tools_roundtrip() {
 struct ProgressTestServer;
 
 impl ServerHandler for ProgressTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     fn list_tools(
@@ -244,8 +244,8 @@ impl ServerHandler for ProgressTestServer {
 struct LoggingTestServer;
 
 impl ServerHandler for LoggingTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_tools()
                 .enable_logging()
@@ -355,8 +355,8 @@ async fn spawn_logging_http_server() -> (String, CancellationToken) {
 struct NilPatternProgressServer;
 
 impl ServerHandler for NilPatternProgressServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     fn list_tools(
@@ -404,8 +404,8 @@ struct NilPatternLoggingServer;
 // Same SEP-2577 deprecation rationale as LoggingTestServer above.
 #[allow(deprecated)]
 impl ServerHandler for NilPatternLoggingServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_tools()
                 .enable_logging()

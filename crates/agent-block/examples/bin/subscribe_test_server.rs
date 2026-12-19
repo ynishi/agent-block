@@ -11,7 +11,7 @@
 use clap::Parser;
 use rmcp::{
     model::{
-        ResourceUpdatedNotificationParam, ServerCapabilities, ServerInfo, SubscribeRequestParams,
+        ResourceUpdatedNotificationParam, ServerCapabilities, ServerConfig, SubscribeRequestParams,
     },
     service::{MaybeSendFuture, RequestContext},
     transport::streamable_http_server::{
@@ -69,8 +69,8 @@ impl SubscribeTestServer {
 }
 
 impl ServerHandler for SubscribeTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_resources()
                 .enable_resources_subscribe()

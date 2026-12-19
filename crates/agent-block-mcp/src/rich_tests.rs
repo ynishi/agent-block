@@ -12,7 +12,7 @@ use rmcp::{
         GetPromptResponse, GetPromptResult, ListPromptsResult, ListResourceTemplatesResult,
         ListResourcesResult, NumberOrString, PaginatedRequestParams, ProgressNotificationParam,
         ProgressToken, Prompt, PromptMessage, ReadResourceRequestParams, ReadResourceResponse,
-        ReadResourceResult, Reference, ResourceContents, Role, ServerCapabilities, ServerInfo,
+        ReadResourceResult, Reference, ResourceContents, Role, ServerCapabilities, ServerConfig,
     },
     service::{MaybeSendFuture, RequestContext},
     ErrorData as McpError, RoleServer, ServerHandler, ServiceExt,
@@ -26,8 +26,8 @@ use tokio::sync::RwLock;
 struct ResourceTestServer;
 
 impl ServerHandler for ResourceTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_resources().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_resources().build())
     }
 
     fn list_resources(
@@ -76,8 +76,8 @@ impl ServerHandler for ResourceTestServer {
 struct PromptTestServer;
 
 impl ServerHandler for PromptTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_prompts().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_prompts().build())
     }
 
     fn list_prompts(
@@ -135,9 +135,9 @@ async fn attach_prompt_server(mgr: &mut McpManager, name: &str) {
 struct CompleteTestServer;
 
 impl ServerHandler for CompleteTestServer {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         // Enable both prompts and resources so this server handles both ref kinds.
-        ServerInfo::new(
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_prompts()
                 .enable_resources()
@@ -721,8 +721,8 @@ impl ServerHandler for LoggingCapableServer {
     // the test surface until the migration to the post-2577 logging
     // API lands (tracked separately).
     #[allow(deprecated)]
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
             ServerCapabilities::builder()
                 .enable_tools()
                 .enable_logging()
@@ -819,8 +819,8 @@ async fn call_tool_succeeds_with_and_without_progress_handler() {
 struct RootsTestServer;
 
 impl ServerHandler for RootsTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     // rmcp 3.x: `peer.list_roots()` is deprecated by SEP-2577. Kept
@@ -1060,8 +1060,8 @@ async fn live_duplex_roots_no_handler_returns_error() {
 struct ElicitationTestServer;
 
 impl ServerHandler for ElicitationTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     async fn call_tool(
@@ -1121,8 +1121,8 @@ impl ServerHandler for ElicitationTestServer {
 struct ElicitationUrlTestServer;
 
 impl ServerHandler for ElicitationUrlTestServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     async fn call_tool(
@@ -1410,8 +1410,8 @@ struct SlowPingServer {
 }
 
 impl ServerHandler for SlowPingServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().build())
     }
 
     async fn ping(&self, _ctx: RequestContext<RoleServer>) -> Result<(), McpError> {

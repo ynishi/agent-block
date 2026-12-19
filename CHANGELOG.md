@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `rmcp` is 3.9 or later, up from 3.0.1.
+
 ### Deprecated
 
 ### Removed
@@ -21,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   retired `macos-14`, so 0.44.0 is on crates.io but has no GitHub Release.
 
 ### Security
+
+- The lockfile, which the released binaries are built from, moves past 27
+  advisories in `rmcp`, `rustls`, `rustls-webpki`, `openssl`, `libz-sys`, `h2`,
+  `serde_json`, `tokio`, `url`, `snow`, `webpki-roots` and `webpki-root-certs`.
+  Two remain: `chrono` (RUSTSEC-2026-0543, unmaintained, no fixed version) and
+  `curve25519-dalek` (RUSTSEC-2026-0620), which `agent-mesh-core` holds at 4.x.
 
 ## [0.44.0] - 2026-12-19
 
