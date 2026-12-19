@@ -23,3 +23,8 @@ install-updater = false
 # tell `dist plan` not to fail on the resulting drift from the generated
 # form.
 allow-dirty = ["ci"]
+
+# dist's default runner for this target is macos-14, which GitHub retired on
+# 2026-11-02: the job is cancelled at once and no GitHub Release is made.
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-15"

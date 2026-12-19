@@ -23,7 +23,7 @@ use tokio::sync::RwLock;
 use rmcp::{
     model::{
         CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, ServerCapabilities,
-        ServerInfo,
+        ServerConfig,
     },
     service::{MaybeSendFuture, RequestContext},
     ErrorData as McpError, RoleServer, ServerHandler, ServiceExt,
@@ -38,8 +38,8 @@ struct SlowToolServer {
 }
 
 impl ServerHandler for SlowToolServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     fn call_tool(
@@ -150,8 +150,8 @@ async fn write_blocks_while_read_held() {
 struct IsErrorServer;
 
 impl ServerHandler for IsErrorServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     async fn call_tool(
