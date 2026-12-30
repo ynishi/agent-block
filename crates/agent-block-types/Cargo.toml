@@ -1,6 +1,7 @@
 [package]
 name = "agent-block-types"
 readme = "../../README.md"
+keywords = ["agent", "llm", "observability", "error"]
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

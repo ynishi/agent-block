@@ -1,6 +1,7 @@
 [package]
 name = "agent-block-mcp"
 readme = "../../README.md"
+keywords = ["mcp", "agent", "llm", "rmcp", "client"]
 version.workspace = true
 edition.workspace = true
 authors.workspace = true

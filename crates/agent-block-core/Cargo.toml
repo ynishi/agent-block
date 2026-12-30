@@ -1,6 +1,7 @@
 [package]
 name = "agent-block-core"
 readme = "../../README.md"
+keywords = ["agent", "lua", "llm", "mcp", "runtime"]
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
