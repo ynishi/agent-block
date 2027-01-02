@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **`agent-mesh` moves from 0.3 to 0.5 and `rmcp` from 3.9 to 3.12**, the first
+  versions that do without `chrono`. `agent-mesh` 0.5 needs Rust 1.89. Code that
+  takes the `agent_mesh_sdk` types out of `agent-block-core` has to use 0.5 as
+  well.
+
 ### Deprecated
 
 ### Removed
@@ -21,9 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The lockfile, which the released binaries are built from, moves past
   RUSTSEC-2026-0620 in `curve25519-dalek` (4.1.4). `openssl` (0.10.83), `h2`
-  (0.4.21) and `tokio` (1.51.8) move to patch releases that fix faults. One
-  advisory remains: `chrono` (RUSTSEC-2026-0543, unmaintained, no fixed
-  version).
+  (0.4.21) and `tokio` (1.51.8) move to patch releases that fix faults.
+- `chrono` (RUSTSEC-2026-0543, unmaintained, no fixed version) is no longer a
+  dependency.
 
 ## [0.44.2] - 2026-12-30
 

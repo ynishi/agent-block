@@ -41,7 +41,9 @@ async-trait  = "0.1"
 # HTTP-transport features (client-side-sse / transport-streamable-http-client*)
 # are NOT declared here so they can be gated behind the agent-block-mcp
 # `mcp-http` feature. The base set (stdio child-process transport) is always on.
-rmcp         = { version = "3.9", features = ["client", "transport-child-process"] }
+# Without the default features: one of them is `chrono`, which is no longer
+# maintained (RUSTSEC-2026-0543). 3.12 is the first version that can do without.
+rmcp         = { version = "3.12", default-features = false, features = ["client", "transport-child-process"] }
 mlua-isle    = { version = "0.10", features = ["pool", "tokio"] }
 mlua         = { version = "0.12", features = ["lua54", "vendored", "async", "serialize"] }
 # `std.sql` / `std.kv` no longer live here: as of 0.5 they are their own crate
@@ -174,8 +176,8 @@ dotenvy      = "0.15"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 clap         = { version = "4", features = ["derive", "env"] }
 rustls       = { version = "0.23", default-features = false, features = ["ring"] }
-agent-mesh-core = "0.3"
-agent-mesh-sdk  = "0.3"
+agent-mesh-core = "0.5"
+agent-mesh-sdk  = "0.5"
 llm-extract     = "0.1"
 # Sandbox (Linux-only, pulled in under a `cfg(target_os = "linux")` target
 # table in agent-block-core): Landlock for the filesystem/TCP boundary,
