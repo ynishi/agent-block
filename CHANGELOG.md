@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- The lockfile, which the released binaries are built from, moves past
+  RUSTSEC-2026-0620 in `curve25519-dalek` (4.1.4). `openssl` (0.10.83), `h2`
+  (0.4.21) and `tokio` (1.51.8) move to patch releases that fix faults. One
+  advisory remains: `chrono` (RUSTSEC-2026-0543, unmaintained, no fixed
+  version).
+
 ## [0.44.2] - 2026-12-30
 
 ### Fixed
